@@ -1,40 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
     const predictBtn = document.getElementById('predictBtn');
-    const digitInput = document.getElementById('digitInput');
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
     const predictionOutput = document.getElementById('predictionOutput');
     const confidenceText = document.getElementById('confidenceText');
 
-    predictBtn.addEventListener('click', () => {
-        const inputVal = digitInput.value;
-
-        // Basic validation
-        if (inputVal === '' || inputVal < 0 || inputVal > 9) {
-            alert('Please enter a valid digit between 0 and 9');
-            return;
+    // Handle Image Preview
+    imageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                imagePreview.innerHTML = `<img src="${event.target.result}" style="max-width: 100%; max-height: 150px; border-radius: 8px;">`;
+                predictBtn.disabled = false;
+            };
+            reader.readAsDataURL(file);
         }
+    });
 
+    predictBtn.addEventListener('click', () => {
         // Simulating ML Processing
         predictionOutput.textContent = '...';
-        confidenceText.textContent = '';
+        confidenceText.textContent = 'Analyzing pixels...';
         predictBtn.disabled = true;
 
         setTimeout(() => {
-            // In this mock version, we "predict" exactly what the user entered
-            // to simulate a perfect model for the demo UI.
-            predictionOutput.textContent = inputVal;
-            
+            // Generate a random mock digit for demo purposes
+            const mockDigit = Math.floor(Math.random() * 10);
+            predictionOutput.textContent = mockDigit;
+
             // Randomly generate a "confidence" score between 85% and 99%
             const confidence = (Math.random() * (0.99 - 0.85) + 0.85).toFixed(4);
-            confidenceText.textContent = `Confidence: ${(confidence * 100).toFixed(2)}%`;
-            
-            predictBtn.disabled = false;
-        }, 600);
-    });
+            confidenceText.textContent = `Confidence Score: ${(confidence * 100).toFixed(2)}%`;
 
-    // Allow Enter key to trigger prediction
-    digitInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            predictBtn.click();
-        }
+            predictBtn.disabled = false;
+        }, 1200);
     });
 });

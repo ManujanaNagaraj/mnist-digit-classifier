@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -16,7 +18,9 @@
 
         <section class="overview">
             <h2>Project Overview</h2>
-            <p>This project implements a baseline ML pipeline to classify handwritten digits (0-9). It focuses on robustness and clean engineering, using a Logistic Regression model for efficient and accurate predictions.</p>
+            <p>This project implements a baseline ML pipeline to classify handwritten digits (0-9) from images. It
+                focuses on robustness and clean engineering, using a <strong>Logistic Regression</strong> model for
+                efficient and accurate classification of pixel data.</p>
         </section>
 
         <section class="pipeline">
@@ -24,37 +28,43 @@
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-num">01</div>
-                    <h3>Data Loading</h3>
-                    <p>Fetching 1,797 samples from the built-in Scikit-Learn digits dataset.</p>
+                    <h3>Image Input</h3>
+                    <p>Processing 8x8 grayscale handwritten digit images from the Scikit-Learn dataset.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">02</div>
                     <h3>Preprocessing</h3>
-                    <p>Normalizing pixel values and splitting into training and test sets.</p>
+                    <p>Flattening 2D images into 64-feature vectors and normalizing pixel intensities.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">03</div>
-                    <h3>Training</h3>
-                    <p>Training a Logistic Regression model with optimized hyperparameters.</p>
+                    <h3>Classification</h3>
+                    <p>Predicting the digit class using a trained Multinomial Logistic Regression model.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">04</div>
-                    <h3>Evaluation</h3>
-                    <p>Calculating accuracy, precision, and generating confusion matrices.</p>
+                    <h3>Analysis</h3>
+                    <p>Evaluating performance with accuracy scores and confusion matrices.</p>
                 </div>
             </div>
         </section>
 
         <section class="demo">
-            <h2>Interactive Demo</h2>
+            <h2>Interactive Showcase</h2>
+            <p class="demo-note"><strong>Note:</strong> Prediction here is demonstrated using a static frontend demo.
+                The actual ML model runs offline in Python using the scripts in the <code>src/</code> directory.</p>
+
             <div class="demo-card">
                 <div class="input-group">
-                    <label for="digitInput">Enter a number (0-9) to "predict":</label>
-                    <input type="number" id="digitInput" min="0" max="9" placeholder="5">
-                    <button id="predictBtn">Run Prediction</button>
+                    <label for="imageInput">Upload a handwritten digit image:</label>
+                    <input type="file" id="imageInput" accept="image/png, image/jpeg">
+                    <div id="imagePreview" class="preview-box">
+                        <p>Image Preview</p>
+                    </div>
+                    <button id="predictBtn" disabled>Predict Digit from Image</button>
                 </div>
                 <div class="result-display">
-                    <h3>Prediction Result:</h3>
+                    <h3>Classification Result:</h3>
                     <div id="predictionOutput" class="output">-</div>
                     <p id="confidenceText" class="confidence"></p>
                 </div>
@@ -67,4 +77,5 @@
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>

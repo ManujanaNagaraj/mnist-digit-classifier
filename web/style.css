@@ -114,19 +114,41 @@ section {
     font-weight: 600;
 }
 
-input[type="number"] {
+input[type="file"] {
     width: 100%;
-    padding: 0.75rem;
+    padding: 0.5rem;
+    background: #f1f5f9;
     border: 2px solid var(--border);
     border-radius: 0.5rem;
-    font-size: 1rem;
-    margin-bottom: 1rem;
-    outline: none;
-    transition: border-color 0.2s;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
 }
 
-input[type="number"]:focus {
-    border-color: var(--primary);
+.preview-box {
+    width: 100%;
+    height: 180px;
+    background: #f1f5f9;
+    border: 2px dashed var(--border);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.preview-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.demo-note {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    border-radius: 0 0.5rem 0.5rem 0;
 }
 
 button {
@@ -164,7 +186,8 @@ button:hover {
 
 .confidence {
     font-weight: 600;
-    color: #059669; /* Green */
+    color: #059669;
+    /* Green */
 }
 
 footer {
@@ -175,6 +198,11 @@ footer {
 }
 
 @media (max-width: 600px) {
-    h1 { font-size: 1.8rem; }
-    .demo-card { flex-direction: column; }
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .demo-card {
+        flex-direction: column;
+    }
 }
