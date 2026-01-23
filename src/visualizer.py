@@ -125,7 +125,7 @@ def generate_all_visualizations(X_train, y_train, X_test, y_test):
     print("\nGenerating visualizations...")
     visualize_sample_digits(X_train, y_train)
     visualize_digit_distribution(y_train, y_test)
-    visualize_pixel_statistics(X_train)
+    # Skip pixel statistics for small dataset to keep it simple
     print("✓ All visualizations completed!\n")
 
 

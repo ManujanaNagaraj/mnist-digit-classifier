@@ -9,9 +9,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 from data_loader import load_mnist_data
 from preprocessor import preprocess_data
 from visualizer import generate_all_visualizations
-from model import train_random_forest, save_model, load_model
+from model import train_model, save_model
 from evaluator import generate_evaluation_report
-from predictor import predict_digit, predict_batch
+from predictor import predict_batch
 
 
 def run_full_pipeline():
@@ -43,8 +43,9 @@ def run_full_pipeline():
     generate_all_visualizations(X_train, y_train, X_test, y_test)
     
     # Step 4: Train model
-    print("\n[4/6] Training Random Forest model...")
-    model = train_random_forest(data['X_train'], data['y_train'], n_estimators=100)
+    print("\n[4/6] Training Logistic Regression model...")
+    # Using small max_iter for speed in demonstration
+    model = train_model(data['X_train'], data['y_train'], max_iter=50)
     save_model(model)
     
     # Step 5: Evaluate model
@@ -56,7 +57,7 @@ def run_full_pipeline():
     print("-" * 60)
     
     # Predict on first 5 test samples
-    test_images = X_test[:5].reshape(5, 28, 28)
+    test_images = X_test[:5].reshape(5, 8, 8)
     predictions, probabilities = predict_batch(model, test_images)
     
     print("\nSample Predictions:")

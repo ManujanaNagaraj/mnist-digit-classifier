@@ -81,7 +81,7 @@ def visualize_prediction(image, predicted_digit, probabilities, true_digit=None)
     Visualize a prediction with confidence scores.
     
     Args:
-        image (np.array): Input image (28, 28)
+        image (np.array): Input image (8, 8)
         predicted_digit (int): Predicted class
         probabilities (np.array): Confidence scores for each class
         true_digit (int, optional): True label if known
@@ -89,7 +89,7 @@ def visualize_prediction(image, predicted_digit, probabilities, true_digit=None)
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     
     # Display image
-    axes[0].imshow(image.reshape(28, 28), cmap='gray')
+    axes[0].imshow(image.reshape(8, 8), cmap='gray')
     axes[0].set_title('Input Image', fontsize=12, weight='bold')
     axes[0].axis('off')
     
@@ -147,7 +147,7 @@ def visualize_batch_predictions(images, predictions, probabilities, true_labels=
         probs = probabilities[idx]
         
         # Display image
-        axes[idx, 0].imshow(image.reshape(28, 28), cmap='gray')
+        axes[idx, 0].imshow(image.reshape(8, 8), cmap='gray')
         
         if true_labels is not None:
             true_label = true_labels[idx]
@@ -185,7 +185,7 @@ if __name__ == "__main__":
     model = load_model()
     
     # Test single prediction
-    image = X_test[0].reshape(28, 28)
+    image = X_test[0].reshape(8, 8)
     pred, probs = predict_digit(model, image)
     print(f"Prediction: {pred}")
     print(f"Confidence: {probs}")
